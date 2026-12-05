@@ -6,14 +6,14 @@ async function createShortUrl(req, res) {
     const { url } = req.body
     const clientUrl = process.env.BASE_URL
 
-    // checking if the url is valid or not
+    
     if(!validateUrl(url)) {
         res.status(400).json({message: 'Invalid URL'})
         return
     }
     
     try {
-        // checking if original url is already present
+        
         const urlDoc = await Url.findOne({ url })
         if(urlDoc) {
             const shortUrl = `${clientUrl}/${urlDoc.shortUrlId}`

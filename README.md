@@ -1,6 +1,24 @@
 
 # URL Shortener
 
+## Environment variables
+
+The client and server each load configuration from their own `.env` file. For local development, create `client/.env` with:
+
+```env
+REACT_APP_API_URL=http://localhost:5000
+```
+
+Create `server/.env` with:
+
+```env
+PORT=5000
+DATABASE_URL=mongodb://127.0.0.1:27017/urlshortener
+BASE_URL=http://localhost:5000
+```
+
+`DATABASE_URL` should point to a running MongoDB instance. `BASE_URL` is the server origin used for generated short links. Restart the client after changing its environment variables.
+
 This is a fullstack url shortening project build with reactjs and nodejs
 
 ## Description
